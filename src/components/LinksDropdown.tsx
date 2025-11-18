@@ -14,6 +14,7 @@ import { useBackendUrl } from "@/hooks/auth/useBackendUrl";
 import { conf } from "@/setup/config";
 import { useAuthStore } from "@/stores/auth";
 import { usePreferencesStore } from "@/stores/preferences";
+import { GamepadFocusable } from "@/utils/GamepadFocusable";
 
 function Divider() {
   return <hr className="border-0 w-full h-px bg-dropdown-border" />;
@@ -60,7 +61,7 @@ function DropdownLink(props: {
   className?: string;
   onClick?: () => void;
 }) {
-  return (
+  const linkContent = (
     <GoToLink
       onClick={props.onClick}
       href={props.href}
@@ -76,17 +77,21 @@ function DropdownLink(props: {
       {props.children}
     </GoToLink>
   );
+
+  return <GamepadFocusable>{linkContent}</GamepadFocusable>;
 }
 
 function CircleDropdownLink(props: { icon: Icons; href: string }) {
   return (
-    <GoToLink
-      href={props.href}
-      onClick={() => window.scrollTo(0, 0)}
-      className="tabbable w-11 h-11 rounded-full bg-dropdown-contentBackground text-dropdown-text hover:text-white transition-colors duration-100 flex justify-center items-center"
-    >
-      <Icon className="text-2xl" icon={props.icon} />
-    </GoToLink>
+    <GamepadFocusable>
+      <GoToLink
+        href={props.href}
+        onClick={() => window.scrollTo(0, 0)}
+        className="tabbable w-11 h-11 rounded-full bg-dropdown-contentBackground text-dropdown-text hover:text-white transition-colors duration-100 flex justify-center items-center"
+      >
+        <Icon className="text-2xl" icon={props.icon} />
+      </GoToLink>
+    </GamepadFocusable>
   );
 }
 
@@ -234,24 +239,26 @@ export function LinksDropdown(props: { children: React.ReactNode }) {
 
   return (
     <div className="relative is-dropdown">
-      <div
-        className={classNames(
-          "cursor-pointer tabbable rounded-full flex gap-2 text-white items-center py-2 px-3 bg-pill-background hover:bg-pill-backgroundHover backdrop-blur-lg transition-all duration-100 hover:scale-105",
-          open ? "bg-opacity-100" : "bg-opacity-50",
-        )}
-        tabIndex={0}
-        onClick={toggleOpen}
-        onKeyUp={(evt) => evt.key === "Enter" && toggleOpen()}
-      >
-        {props.children}
-        <Icon
+      <GamepadFocusable>
+        <div
           className={classNames(
-            "text-xl transition-transform duration-100",
-            open ? "rotate-180" : "",
+            "cursor-pointer tabbable rounded-full flex gap-2 text-white items-center py-2 px-3 bg-pill-background hover:bg-pill-backgroundHover backdrop-blur-lg transition-all duration-100 hover:scale-105",
+            open ? "bg-opacity-100" : "bg-opacity-50",
           )}
-          icon={Icons.CHEVRON_DOWN}
-        />
-      </div>
+          tabIndex={0}
+          onClick={toggleOpen}
+          onKeyUp={(evt) => evt.key === "Enter" && toggleOpen()}
+        >
+          {props.children}
+          <Icon
+            className={classNames(
+              "text-xl transition-transform duration-100",
+              open ? "rotate-180" : "",
+            )}
+            icon={Icons.CHEVRON_DOWN}
+          />
+        </div>
+      </GamepadFocusable>
       <Transition animation="slide-down" show={open}>
         <div className="rounded-xl absolute w-64 bg-dropdown-altBackground top-full mt-3 right-0">
           {deviceName && bufferSeed ? (

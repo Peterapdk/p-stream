@@ -19,6 +19,7 @@ import { conf } from "@/setup/config";
 import { useDiscoverStore } from "@/stores/discover";
 import { useLanguageStore } from "@/stores/language";
 import { usePreferencesStore } from "@/stores/preferences";
+import { GamepadFocusable } from "@/utils/GamepadFocusable";
 import { scrapeIMDb } from "@/utils/imdbScraper";
 import { getTmdbLanguageCode } from "@/utils/language";
 
@@ -800,33 +801,37 @@ export function FeaturedCarousel({
               onMouseEnter={() => setIsAutoPlaying(false)}
               onMouseLeave={() => setIsAutoPlaying(true)}
             >
-              <Button
-                onClick={() =>
-                  navigate(
-                    `/media/tmdb-${currentMedia.type}-${currentMedia.id}-${mediaTitle?.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-                  )
-                }
-                theme="secondary"
-                className="w-full sm:w-auto text-base"
-              >
-                <Icon icon={Icons.PLAY} className="text-white" />
-                <span className="text-white">
-                  {t("discover.featured.playNow")}
-                </span>
-              </Button>
-              <Button
-                onClick={() => onShowDetails(currentMedia)}
-                theme="secondary"
-                className="w-full sm:w-auto text-base"
-              >
-                <Icon
-                  icon={Icons.CIRCLE_QUESTION}
-                  className="text-white scale-100"
-                />
-                <span className="text-white">
-                  {t("discover.featured.moreInfo")}
-                </span>
-              </Button>
+              <GamepadFocusable>
+                <Button
+                  onClick={() =>
+                    navigate(
+                      `/media/tmdb-${currentMedia.type}-${currentMedia.id}-${mediaTitle?.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+                    )
+                  }
+                  theme="secondary"
+                  className="w-full sm:w-auto text-base"
+                >
+                  <Icon icon={Icons.PLAY} className="text-white" />
+                  <span className="text-white">
+                    {t("discover.featured.playNow")}
+                  </span>
+                </Button>
+              </GamepadFocusable>
+              <GamepadFocusable>
+                <Button
+                  onClick={() => onShowDetails(currentMedia)}
+                  theme="secondary"
+                  className="w-full sm:w-auto text-base"
+                >
+                  <Icon
+                    icon={Icons.CIRCLE_QUESTION}
+                    className="text-white scale-100"
+                  />
+                  <span className="text-white">
+                    {t("discover.featured.moreInfo")}
+                  </span>
+                </Button>
+              </GamepadFocusable>
             </div>
           </div>
           <div className="hidden lg:block">

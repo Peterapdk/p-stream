@@ -14,6 +14,7 @@ import { generateQuickSearchMediaUrl } from "@/backend/metadata/tmdb";
 import { DetailsModal } from "@/components/overlays/detailsModal";
 import { KeyboardCommandsModal } from "@/components/overlays/KeyboardCommandsModal";
 import { NotificationModal } from "@/components/overlays/notificationsModal";
+import { GamepadEvents } from "@/components/player/internals/GamepadEvents";
 import { useGlobalKeyboardEvents } from "@/hooks/useGlobalKeyboardEvents";
 import { useOnlineListener } from "@/hooks/usePing";
 import { AboutPage } from "@/pages/About";
@@ -124,6 +125,7 @@ function App() {
   return (
     <Layout>
       <LanguageProvider />
+      <GamepadEvents />
       <NotificationModal id="notifications" />
       <KeyboardCommandsModal id="keyboard-commands" />
       <DetailsModal id="details" />

@@ -1,3 +1,4 @@
+import { GamepadHelp } from "@/components/GamepadHelp";
 import { Navigation } from "@/components/layout/Navigation";
 import { ThinContainer } from "@/components/layout/ThinContainer";
 import { ArrowLink } from "@/components/text/ArrowLink";
@@ -11,6 +12,9 @@ export default function DeveloperPage() {
         <Title>Developer tools</Title>
         <ArrowLink to="/dev/video" direction="right" linkText="Video tester" />
         <ArrowLink to="/dev/test" direction="right" linkText="Test page" />
+        <div className="mt-8">
+          <GamepadHelp />
+        </div>
       </ThinContainer>
     </div>
   );
