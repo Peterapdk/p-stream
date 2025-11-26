@@ -21,6 +21,7 @@ dev-dist
 .env.production.local
 
 npm-debug.log*
+dev.log
 
 # other package managers
 yarn.lock
